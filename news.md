@@ -1,0 +1,10 @@
+- [Aug 2025] D-Cubed and COMBO-Grasp are accepted to CoRL 2025!
+- [July 2024] Joining [Seattle Robotics Lab at NVIDIA](https://research.nvidia.com/labs/srl/) this summer as an intern!
+- [March 2024] One paper is accepted to L4DC!
+- [Feb 2024] One paper is accepted to TMLR!
+- [Jan 2024] One paper is accepted to ICRA 2024!
+- [Oct 2023] One paper is accepted to RA-L!
+- [Sep 2023] One paper is accepted to IEEE Humanoid!
+- [Jan 2023] One paper is accepted to ICRA 2023!
+- [Jan 2022] Our TARP paper accepted to ICLR 2022!
+- [Oct 2020] Our MoPA-RL paper accepted to CoRL 2020!
