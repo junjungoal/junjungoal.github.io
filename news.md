@@ -1,3 +1,4 @@
+- [Feb 2026] Grasp-MPC and GraspGen are accepted to ICRA 2026!
 - [Aug 2025] D-Cubed and COMBO-Grasp are accepted to CoRL 2025!
 - [July 2024] Joining [Seattle Robotics Lab at NVIDIA](https://research.nvidia.com/labs/srl/) this summer as an intern!
 - [March 2024] One paper is accepted to L4DC!

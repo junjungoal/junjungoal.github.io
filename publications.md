@@ -6,7 +6,7 @@ image_height: 140
 title: Grasp-MPC: Closed-Loop Visual Grasping via Value-Guided Model Predictive Control
 title_url: 
 authors: **Jun Yamada**, [Adithyavairavan Murali](http://adithyamurali.com/), [Ajay Mandlekar](https://ai.stanford.edu/~amandlek/), [Clemens Eppner](https://clemense.github.io/), [Ingmar Posner](https://ori.ox.ac.uk/ori-people/ingmar-posner/), [Balakumar Sundaralingam](https://balakumar-s.github.io/)
-venue: Under review
+venue: *2026 IEEE International Conference on Robotics and Automation (ICRA)*
 links: [Project page](https://grasp-mpc.github.io/) / [arXiv](https://arxiv.org/abs/2509.06201)
 
 ---
@@ -19,7 +19,7 @@ image_height: 140
 title: GraspGen: A Diffusion-based Framework for 6-DOF Grasping with On-Generator Training
 title_url: 
 authors: [Adithyavairavan Murali](http://adithyamurali.com/), [Balakumar Sundaralingam](https://balakumar-s.github.io/), [Yu-Wei Chao](https://research.nvidia.com/person/yu-wei-chao), [Wentao Yuan](https://wentaoyuan.github.io/), **Jun Yamada**, [Mark Carlson](https://www.linkedin.com/in/marktcarlson/), [Fabio Ramos](https://fabioramos.github.io/Home.html), [Stan Birchfield](https://research.nvidia.com/person/stan-birchfield), [Dieter Fox](https://homes.cs.washington.edu/~fox/), [Clemens Eppner](https://clemense.github.io/)
-venue: Under review
+venue: *2026 IEEE International Conference on Robotics and Automation (ICRA)*
 links: [Project page](https://graspgen.github.io/) / [arXiv](https://arxiv.org/abs/2507.13097)
 
 ---
