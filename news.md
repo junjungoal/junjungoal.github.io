@@ -1,8 +1,9 @@
+- [Aug 2026] Excited to join Meta Reality Labs Research in London!
 - [Mar 2026] Successfully passed a DPhil viva (Thesis defense) at Oxford!
 - [Feb 2026] Grasp-MPC and GraspGen are accepted to ICRA 2026!
 - [Nov 2025] Excited to join Amazon Robotics as a postdoctoral scientist!
 - [Aug 2025] D-Cubed and COMBO-Grasp are accepted to CoRL 2025!
-- [July 2024] Joining [Seattle Robotics Lab at NVIDIA](https://research.nvidia.com/labs/srl/) this summer as an intern!
+- [July 2024] Joined [Seattle Robotics Lab at NVIDIA](https://research.nvidia.com/labs/srl/) this summer as an intern!
 - [March 2024] One paper is accepted to L4DC!
 - [Feb 2024] One paper is accepted to TMLR!
 - [Jan 2024] One paper is accepted to ICRA 2024!
