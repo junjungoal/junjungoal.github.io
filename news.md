@@ -1,3 +1,4 @@
+- [Oct 2026] I’ll serve as an area chair for RSS 2027.
 - [Aug 2026] Excited to join Meta Reality Labs Research in London!
 - [Mar 2026] Successfully passed a DPhil viva (Thesis defense) at Oxford!
 - [Feb 2026] Grasp-MPC and GraspGen are accepted to ICRA 2026!

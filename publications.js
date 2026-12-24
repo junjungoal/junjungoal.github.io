@@ -32,6 +32,13 @@ function renderBlockMarkdown(md) {
   return `<p>${md}</p>`;
 }
 
+function publicationTitleUrl(links = '', fallback = '') {
+  const project = links.match(/\[Project page\]\(([^)\s]+)\)/i);
+  const arxiv = links.match(/\[arXiv\]\(([^)\s]+)\)/i);
+  const paper = links.match(/\[paper\]\(([^)\s]+)\)/i);
+  return project?.[1] || arxiv?.[1] || fallback || paper?.[1] || '';
+}
+
 function parsePublicationsMarkdown(text) {
   const blocks = text.split(/\n-{3,}\s*\n/); // split on lines with ---
   const items = [];
@@ -78,9 +85,10 @@ function parsePublicationsMarkdown(text) {
     items.push({
       year: yearNum,
       id: meta.id,
+      highlight: meta.highlight === 'true',
       image,
       title: meta.title || '',
-      titleUrl: meta.title_url || '',
+      titleUrl: publicationTitleUrl(meta.links, meta.title_url),
       authorsMd: meta.authors || '',
       venueMd: meta.venue || '',
       linksMd: meta.links || '',
@@ -88,21 +96,7 @@ function parsePublicationsMarkdown(text) {
     });
   });
 
-  // Group by year and sort descending
-  const groups = {};
-  items.forEach((item) => {
-    if (!groups[item.year]) groups[item.year] = [];
-    groups[item.year].push(item);
-  });
-
-  const years = Object.keys(groups)
-    .map((y) => parseInt(y, 10))
-    .sort((a, b) => b - a);
-
-  return years.map((year) => ({
-    year,
-    items: groups[year],
-  }));
+  return items.sort((a, b) => b.year - a.year);
 }
 
 function createPublicationRow(pub) {
@@ -111,7 +105,7 @@ function createPublicationRow(pub) {
   tr.setAttribute('onmouseout', 'ibrnet_stop()');
 
   const leftTd = document.createElement('td');
-  leftTd.style.padding = '20px';
+  leftTd.style.padding = '16px 20px';
   leftTd.style.width = '25%';
   leftTd.style.verticalAlign = 'middle';
 
@@ -125,16 +119,16 @@ function createPublicationRow(pub) {
   }
 
   const rightTd = document.createElement('td');
-  rightTd.style.padding = '20px';
+  rightTd.style.padding = '16px 20px';
   rightTd.style.width = '75%';
   rightTd.style.verticalAlign = 'middle';
 
   let html = '';
   const safeTitle = escapeHtml(pub.title || '');
-  const titleHref = pub.titleUrl || '';
-  html += `<a href='${titleHref}'>`;
-  html += `<papertitle>${safeTitle}</papertitle>`;
-  html += '</a><br>';
+  const title = `<papertitle>${safeTitle}</papertitle>`;
+  html += pub.titleUrl
+    ? `<a href='${escapeHtml(pub.titleUrl)}'>${title}</a><br>`
+    : `${title}<br>`;
 
   const authorsHtml = renderInlineMarkdown(pub.authorsMd);
   if (authorsHtml) {
@@ -149,13 +143,10 @@ function createPublicationRow(pub) {
   const linksHtml = renderInlineMarkdown(pub.linksMd);
   if (linksHtml) {
     html += `${linksHtml}`;
-    html += '<p></p>';
   }
 
   if (pub.notesMd) {
     html += renderBlockMarkdown(pub.notesMd);
-  } else {
-    html += '<p></p><p></p>';
   }
 
   rightTd.innerHTML = html;
@@ -179,33 +170,36 @@ async function renderPublicationsFromMarkdown() {
       return;
     }
     const text = await res.text();
-    const publicationsByYear = parsePublicationsMarkdown(text);
+    const rows = parsePublicationsMarkdown(text).map(pub => {
+      const row = createPublicationRow(pub);
+      tbody.appendChild(row);
+      return { row, highlight: pub.highlight };
+    });
+    const tabs = [...document.querySelectorAll('.publication-tabs button')];
+    const panel = document.getElementById('papers');
 
-    publicationsByYear.forEach((section) => {
-      // Year heading row
-      const yearTr = document.createElement('tr');
-      yearTr.setAttribute('onmouseover', 'ibrnet_start()');
-      yearTr.setAttribute('onmouseout', 'ibrnet_stop()');
+    function selectTab(active) {
+      tabs.forEach(tab => {
+        tab.setAttribute('aria-selected', String(tab === active));
+        tab.tabIndex = tab === active ? 0 : -1;
+      });
+      panel.setAttribute('aria-labelledby', active.id);
+      rows.forEach(({ row, highlight }) => {
+        row.hidden = active.id === 'highlights' && !highlight;
+      });
+    }
 
-      const yearTd = document.createElement('td');
-      yearTd.style.padding = '20px';
-      yearTd.style.width = '25%';
-      yearTd.style.verticalAlign = 'middle';
-
-      const h2 = document.createElement('h2');
-      h2.style.marginBottom = '-15px';
-      h2.style.marginTop = '-15px';
-      h2.textContent = section.year;
-
-      yearTd.appendChild(h2);
-      yearTr.appendChild(yearTd);
-      tbody.appendChild(yearTr);
-
-      // Publication rows
-      section.items.forEach((pub) => {
-        tbody.appendChild(createPublicationRow(pub));
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - index;
+        tabs[next].focus();
+        selectTab(tabs[next]);
       });
     });
+    selectTab(tabs[0]);
   } catch (e) {
     // eslint-disable-next-line no-console
     console.error('Error rendering publications:', e);
